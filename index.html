@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>City Garden Co-op – Sample Recipe Book</title>
+<meta name="claude:search" content="A draft community recipe book laid out like a shared document. Readers jump to categories such as soups or desserts, filter by vegan, vegetarian, gluten-free, cooking method or freezing, search by ingredient or cook, add their own recipe with a form, and print a single recipe as a card or page.">
+<style>
+  :root {
+    --chrome-bg: #f9fbfd;
+    --chrome-line: #dadce0;
+    --canvas: #f0f2f5;
+    --page: #ffffff;
+    --ink: #1f1f1f;
+    --muted: #4a4a4a;
+    --accent: #1a5fb4;
+    --leaf: #1e6b3a;
+    --focus: #0b57d0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--canvas);
+    line-height: 1.5;
+  }
+
+  /* Skip link: visible when focused */
+  .skip {
+    position: absolute; left: 1rem; top: -3rem;
+    background: var(--page); color: var(--accent);
+    padding: .5rem 1rem; border: 2px solid var(--accent);
+    border-radius: 4px; z-index: 10; font-weight: bold;
+  }
+  .skip:focus { top: 1rem; }
+  :focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline: none; }  /* browsers without :focus-visible skip this line and keep the ring */
+  /* Text fields: no coloured ring when active; the border turns dark and thicker instead. */
+  input[type=search]:focus, input[type=date]:focus, input:not([type]):focus, textarea:focus, select:focus {
+    outline: none; border-color: #1f1f1f !important; box-shadow: inset 0 0 0 1px #1f1f1f;
+  }
+
+  /* ---------- Editor-style frame (decorative) ---------- */
+  .chrome {
+    background: var(--chrome-bg);
+    border-bottom: 1px solid var(--chrome-line);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .titlebar {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .5rem 1rem .25rem;
+  }
+  .doc-icon {
+    width: 28px; height: 36px; flex: none;
+    background: var(--accent); border-radius: 3px; position: relative;
+  }
+  .doc-icon::before, .doc-icon::after {
+    content: ""; position: absolute; left: 6px; right: 6px; height: 2px; background: #fff;
+  }
+  .doc-icon::before { top: 14px; box-shadow: 0 5px 0 #fff, 0 10px 0 #fff; }
+  .doc-icon::after  { top: 29px; right: 12px; }
+  .doc-title { font-size: 1.1rem; }
+  .doc-meta  { font-size: .8rem; color: var(--muted); }
+  .sample-badge {
+    margin-left: auto; font-size: .75rem; font-weight: bold;
+    color: #7a4a00; background: #fff4d6; border: 1px solid #e8c56a;
+    padding: .15rem .55rem; border-radius: 999px;
+  }
+  .share {
+    background: #c2e7ff; color: #001d35; border-radius: 999px;
+    padding: .4rem 1.1rem; font-size: .9rem; font-weight: bold;
+  }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--leaf); color: #fff; display: grid; place-items: center;
+    font-size: .85rem; font-weight: bold;
+  }
+  .menubar { display: flex; gap: 1rem; padding: 0 1rem .35rem 3.9rem; font-size: .88rem; }
+  .toolbar {
+    display: flex; align-items: center; gap: .9rem; flex-wrap: wrap;
+    margin: 0 .75rem .5rem; padding: .3rem .9rem;
+    background: #edf2fa; border-radius: 999px; font-size: .85rem; color: #333;
+  }
+  .toolbar .sep { width: 1px; height: 18px; background: #c4c7c5; }
+  .toolbar b, .toolbar i, .toolbar u { min-width: 1em; text-align: center; }
+
+  /* ---------- The page ---------- */
+  main {
+    max-width: 816px;           /* US Letter at 96dpi */
+    margin: 1.5rem auto 3rem;
+    background: var(--page);
+    padding: 72px 80px;         /* ~0.75in / 0.83in margins */
+    box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px rgba(60,64,67,.15);
+  }
+  @media (max-width: 860px) {
+    main { margin: 0; padding: 1.5rem 1.25rem; box-shadow: none; }
+    .menubar, .toolbar, .doc-meta { display: none; }
+  }
+
+  header.masthead { text-align: center; border-bottom: 3px solid var(--leaf); padding-bottom: 1rem; }
+  .masthead .draft { margin: .2rem 0 0; font-size: .8rem; font-weight: bold; letter-spacing: .15em; color: #c2185b; }
+  .masthead h1 { font-size: 2rem; margin: 0; color: var(--leaf); }
+  .masthead p { margin: .3rem 0 0; color: var(--muted); }
+  nav.toc { margin: 1.5rem 0; padding: .75rem 1.25rem; background: #eef4fc; border-left: 5px solid var(--accent); }
+  /* At least 3 inches of white space, more on tall screens, so the recipes start below the first screen */
+  nav.toc { margin-bottom: max(18rem, 60vh) !important; }
+  nav.toc h2 { font-size: 1.1rem; margin: 0 0 .4rem; }
+  nav.toc ul { margin: 0; padding-left: 1.4rem; }
+  fieldset.filters { border: 0; margin: .9rem 0 0; padding: 0; }
+  fieldset.filters legend { font-weight: bold; padding: 0; margin-bottom: .3rem; }
+  fieldset.filters label { display: inline-flex; align-items: center; gap: .4rem; margin-right: 1.25rem; cursor: pointer; padding: .2rem 0; }
+  fieldset.filters input { width: 1.2rem; height: 1.2rem; accent-color: var(--leaf); }
+  .filter-status { margin: .4rem 0 0; font-size: .92rem; color: var(--muted); min-height: 1.4em; }
+  .search { margin-top: .9rem; display: flex; flex-direction: column; gap: .3rem; }
+  .search label { font-weight: bold; }
+  .search input {
+    font: inherit; padding: .45rem .7rem; max-width: 24rem;
+    border: 1px solid #747775; border-radius: 6px; background: #fff;
+  }
+  .more { margin-top: .6rem; }
+  fieldset.radios { border: 0; padding: 0; margin: .3rem 0 .3rem; }
+  fieldset.radios legend { font-weight: bold; font-size: .95rem; padding: 0; margin-bottom: .2rem; }
+  fieldset.radios label, .more .freeze { display: inline-flex; align-items: center; gap: .35rem; margin-right: 1.1rem; padding: .15rem 0; cursor: pointer; }
+  .more .freeze { margin-top: .7rem; }
+  .more input[type=radio], .more input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--leaf); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .add-link { margin: .6rem 0 0; font-weight: bold; }
+  .add-link a { color: var(--accent); }
+  section.add-recipe { margin-top: 3rem; padding: 1.25rem 1.5rem; background: #f6f9f6; border: 1px solid #c9d8cc; border-radius: 6px; }
+  section.add-recipe h2 { margin: 0 0 .3rem; color: var(--leaf); font-size: 1.5rem; }
+  #recipe-form .row { margin: 0 0 1rem; border: 0; padding: 0; }
+  #recipe-form .two, #recipe-form .three { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  #recipe-form .three { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 600px) { #recipe-form .two, #recipe-form .three { grid-template-columns: 1fr; } }
+  #recipe-form label, #recipe-form legend { display: block; font-weight: bold; margin-bottom: .25rem; padding: 0; }
+  #recipe-form fieldset label, #recipe-form label.inline { display: inline-flex; align-items: center; gap: .35rem; font-weight: normal; margin-right: 1.1rem; }
+  #recipe-form input:not([type=checkbox]), #recipe-form select, #recipe-form textarea {
+    width: 100%; font: inherit; padding: .45rem .6rem; border: 1px solid #747775; border-radius: 6px; background: #fff;
+  }
+  #recipe-form .cat select { max-width: 20rem; }
+  #recipe-form .serves { display: flex; align-items: center; gap: .6rem; }
+  #recipe-form .serves label { margin: 0; }
+  #recipe-form .serves input { width: 3.2rem !important; padding: .3rem .4rem !important; text-align: center; }
+  #recipe-form input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--leaf); }
+  #recipe-form [aria-invalid=true] { border: 2px solid #b3261e !important; }
+  #recipe-form .hint { margin: .2rem 0 0; font-size: .88rem; color: var(--muted); }
+  #recipe-form .field-err { margin: .2rem 0 0; color: #b3261e; font-weight: bold; font-size: .9rem; }
+  .err-summary { border: 2px solid #b3261e; background: #fdecea; padding: .6rem 1rem; margin-bottom: 1rem; border-radius: 6px; }
+  .err-summary h3 { margin: 0 0 .3rem; font-size: 1rem; }
+  .err-summary a { color: #8c1d18; }
+  .form-end { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+  .submit { font: inherit; background: #fff; color: var(--leaf); border: 1px solid var(--leaf); border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; }
+  .submit:hover { background: #eef5ef; }
+  .to-top { color: var(--accent); }
+  .added-note { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+  .remove { font: inherit; font-size: .85rem; background: none; border: 1px solid #8c1d18; color: #8c1d18; border-radius: 4px; padding: .1rem .5rem; margin-left: .5rem; cursor: pointer; }
+  [hidden] { display: none !important; }
+  nav.toc a { color: var(--accent); }
+  article.recipe { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid #c9d8cc; }
+  section.category > h2 { font-size: 1.7rem; color: var(--ink); margin: 3rem 0 0; padding: .4rem .8rem; background: #e6efe7; border-radius: 4px; }
+  article.recipe h3.rname { font-size: 1.5rem; color: var(--leaf); margin: 0; }
+  .from { margin: .2rem 0 .8rem; color: var(--muted); font-style: italic; }
+  dl.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0 0 .8rem; }
+  dl.facts div { display: flex; gap: .35rem; }
+  dl.facts dt { font-weight: bold; }
+  dl.facts dd { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .tags li { font-size: .8rem; padding: .05rem .5rem; border-radius: 4px; border: 1px solid #8a8f8c; background: #f6f8f6; }
+  .tags li.vg { border-color: var(--leaf); color: var(--leaf); }
+  .tags li.al { border-color: #8c1d18; color: #8c1d18; }
+  .cols { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; gap: 0; } }
+  article h4 { font-size: 1.1rem; margin: .5rem 0 .4rem; }
+  article ul, article ol { margin: 0; padding-left: 1.3rem; }
+  article li { margin-bottom: .35rem; }
+  .bulk { font-size: .9rem; color: var(--muted); }
+  .tip { margin-top: 1rem; padding: .6rem .9rem; background: #f3f7f3; border-left: 4px solid var(--leaf); }
+  .tip p { margin: 0; }
+  footer.page-foot { margin-top: 2.5rem; font-size: .92rem; }
+  footer.page-foot p { margin: .3rem 0; }
+  @media print {
+    .chrome, .skip, .filters, .filter-status, .search, .more, .add-recipe, .add-link, .remove { display: none; }
+    body { background: #fff; }
+    main { box-shadow: none; margin: 0; max-width: none; }
+    section.category { page-break-before: always; break-before: page; }
+  }
+
+  /* ---------- Print buttons (screen) ---------- */
+  .print-btn { font: inherit; font-size: .9rem; background: #fff; color: var(--ink); border: 1px solid #747775; border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
+  .print-btn:hover { background: #f1f3f4; }
+  .recipe-print { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .88rem; color: var(--muted); }
+  .recipe-print .print-btn { font-size: .82rem; padding: .15rem .7rem; }
+
+  /* ---------- Printing ---------- */
+  @media print {
+    nav.toc, .recipe-print, .added-note, .err-summary { display: none !important; }
+    /* Printing one recipe: hide every other recipe and empty sections */
+    body.print-one article.recipe:not(.print-target),
+    body.print-one section.category:not(.print-target-section),
+    body.print-one footer.page-foot { display: none !important; }
+    body.print-one article.recipe.print-target { page-break-before: auto !important; break-before: auto !important; }
+    a { color: inherit; text-decoration: none; }
+    .tags li { color: #000 !important; border-color: #666 !important; background: none !important; }
+    .tip { background: none; }
+    article.recipe { border-top: 0; }
+    main { padding: 0 !important; }
+    .cols { display: grid !important; grid-template-columns: 1fr 1.5fr !important; gap: 1.5rem !important; }
+    .masthead .draft { color: #c2185b; }
+
+    /* Letter: one category per page, as on screen */
+    body.print-letter { font-size: 11pt; }
+
+    /* Cards: one recipe per card, no page furniture */
+    body.print-card header.masthead,
+    body.print-card footer.page-foot,
+    body.print-card section.category > h2,
+    body.print-card .from { display: none !important; }
+    body.print-card section.category { page-break-before: auto; break-before: auto; }
+    body.print-card article.recipe { page-break-before: always; break-before: page; margin: 0; padding: 0; }
+    body.print-card section.category:first-of-type article.recipe:first-of-type { page-break-before: auto; break-before: auto; }
+    body.print-card article.recipe::before {
+      content: "City Garden Co-op · DRAFT"; display: block;
+      color: #c2185b; font-weight: bold; letter-spacing: .1em; margin-bottom: .04in;
+    }
+    body.print-card .rname { margin: 0 0 .04in !important; color: var(--leaf); }
+    body.print-card dl.facts { gap: 0 .14in; margin: 0 0 .04in; }
+    body.print-card .tags { gap: .04in; margin: 0 0 .06in; }
+    body.print-card .tags li { padding: 0 .04in; border-radius: 2px; }
+    body.print-card .cols { gap: .16in !important; }
+    body.print-card article h4 { margin: 0 0 .03in; }
+    body.print-card article ul, body.print-card article ol { padding-left: .16in; }
+    body.print-card article li { margin-bottom: .02in; }
+    body.print-card .tip { margin-top: .06in; padding: .03in .08in; border-left-width: 2px; }
+    body.print-card .bulk { display: none; }
+
+    body.print-3x5 { font-size: 6.8pt; line-height: 1.12; }
+    body.print-3x5 dl.facts > div:nth-child(n+5) { display: none; }   /* keep Serves, Prep, Cook, Made by */
+    body.print-3x5 .cols { gap: .12in !important; }
+    body.print-3x5 .rname { font-size: 9pt !important; }
+    body.print-3x5 h4 { font-size: 7.5pt !important; }
+    body.print-3x5 .tags li { font-size: 6pt; }
+    body.print-3x5 article.recipe::before { font-size: 5.5pt; }
+
+    body.print-4x6 { font-size: 8.5pt; line-height: 1.22; }
+    body.print-4x6 .rname { font-size: 12pt !important; }
+    body.print-4x6 h4 { font-size: 9pt !important; }
+    body.print-4x6 .tags li { font-size: 7pt; }
+    body.print-4x6 article.recipe::before { font-size: 6.5pt; }
+  }
+</style>
+</head>
+<body>
+<span id="top"></span>
+
+<a class="skip" href="#book">Skip to the recipes</a>
+
+<main id="book" tabindex="-1">
+  <header class="masthead">
+    <h1>City Garden Co-op</h1>
+    <p class="draft">DRAFT</p>
+  </header>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">Recipes</h2>
+    <ul>
+      <li><a href="#appetizers">Appetizers</a></li>
+      <li><a href="#salads">Salads</a></li>
+      <li><a href="#soups">Soups</a></li>
+      <li><a href="#sandwiches">Sandwiches</a></li>
+      <li><a href="#mains">Main courses</a></li>
+      <li><a href="#desserts">Desserts</a></li>
+      <li><a href="#bread">Bread</a></li>
+      <li><a href="#all-recipes" class="show-all">All</a></li>
+    </ul>
+    <p class="add-link"><a href="#add">Add a recipe</a></p>
+    <fieldset class="filters">
+      <legend>Show only recipes that are:</legend>
+      <label><input type="checkbox" value="vegan"> Vegan</label>
+      <label><input type="checkbox" value="vegetarian"> Vegetarian</label>
+      <label><input type="checkbox" value="gluten-free"> Gluten-free</label>
+      <label><input type="checkbox" value="potluck"> From potlucks</label>
+    </fieldset>
+    <div class="search">
+      <label for="recipe-search">Search recipes</label>
+      <input type="search" id="recipe-search" placeholder="Try an ingredient or a first name" autocomplete="off">
+    </div>
+    <div class="more">
+      <fieldset class="radios">
+        <legend class="sr-only">Cooking method</legend>
+        <label><input type="checkbox" name="f-method" value="baked"> Baked</label>
+        <label><input type="checkbox" name="f-method" value="stovetop"> Stovetop</label>
+        <label><input type="checkbox" name="f-method" value="microwave"> Microwave</label>
+        <label><input type="checkbox" name="f-method" value="nocook"> No cooking</label>
+      </fieldset>
+      <label class="freeze"><input type="checkbox" id="f-freeze"> Can be frozen</label>
+    </div>
+    <p class="filter-status" role="status" aria-live="polite"></p>
+  </nav>
+
+  <span id="all-recipes"></span>
+  <section class="category" id="appetizers" aria-labelledby="appetizers-h">
+  <h2 id="appetizers-h">Appetizers</h2>
+  <article class="recipe" id="dip" data-cook="Maria L." data-level="easy" data-method="nocook" data-freeze="yes" data-diet="vegan vegetarian gluten-free" aria-labelledby="dip-h">
+    <h3 class="rname" id="dip-h">White Bean &amp; Herb Dip</h3>
+    <p class="from">From the deli counter</p>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>8 as a snack</dd></div>
+      <div><dt>Prep</dt><dd>10 minutes</dd></div>
+      <div><dt>Cook</dt><dd>None</dd></div>
+      <div><dt>Made by</dt><dd>Maria L.</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy</dd></div>
+      <div><dt>Method</dt><dd>No cooking</dd></div>
+      <div><dt>Freezes</dt><dd>Yes</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegan</li>
+      <li>Gluten-free</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="dip-ing">
+        <h4 id="dip-ing">Ingredients</h4>
+        <ul>
+          <li>3 cups cooked white beans <span class="bulk">(bulk bins: about 1 cup dry)</span></li>
+          <li>1 clove garlic</li>
+          <li>Juice of 1 lemon</li>
+          <li>3 tablespoons olive oil</li>
+          <li>A handful of parsley and dill <span class="bulk">(produce)</span></li>
+          <li>Salt and pepper</li>
+        </ul>
+      </section>
+      <section aria-labelledby="dip-steps">
+        <h4 id="dip-steps">Steps</h4>
+        <ol>
+          <li>Put everything in a food processor and blend until smooth.</li>
+          <li>Add a splash of water if it is too thick. Season to taste.</li>
+          <li>Serve with sliced vegetables or crackers.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> It keeps for 4 days in the fridge.</p></aside>
+      </section>
+    </div>
+  </article>
+  </section>
+
+  <section class="category" id="salads" aria-labelledby="salads-h">
+  <h2 id="salads-h">Salads</h2>
+  <article class="recipe" id="grain" data-cook="Dev P." data-level="easy" data-method="baked stovetop" data-freeze="no" data-diet="vegan vegetarian potluck" aria-labelledby="grain-h">
+    <h3 class="rname" id="grain-h">Harvest Grain Salad</h3>
+    <p class="from">From a member potluck</p>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>4 as a main</dd></div>
+      <div><dt>Prep</dt><dd>25 minutes</dd></div>
+      <div><dt>Cook</dt><dd>30 minutes</dd></div>
+      <div><dt>Made by</dt><dd>Dev P.</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy</dd></div>
+      <div><dt>Method</dt><dd>Baked and Stovetop</dd></div>
+      <div><dt>Freezes</dt><dd>No</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegan</li>
+      <li class="al">Contains wheat</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="grain-ing">
+        <h4 id="grain-ing">Ingredients</h4>
+        <ul>
+          <li>1 cup farro <span class="bulk">(bulk bins)</span></li>
+          <li>1 small butternut squash, peeled and cubed <span class="bulk">(produce)</span></li>
+          <li>4 cups chopped kale <span class="bulk">(produce)</span></li>
+          <li>⅓ cup dried cranberries <span class="bulk">(bulk bins)</span></li>
+          <li>¼ cup toasted pumpkin seeds <span class="bulk">(bulk bins)</span></li>
+          <li>3 tablespoons olive oil</li>
+          <li>2 tablespoons apple cider vinegar</li>
+          <li>1 teaspoon maple syrup, salt and pepper</li>
+        </ul>
+      </section>
+      <section aria-labelledby="grain-steps">
+        <h4 id="grain-steps">Steps</h4>
+        <ol>
+          <li>Heat the oven to 425°F (220°C). Toss the squash with 1 tablespoon oil and a pinch of salt. Roast for 25 minutes.</li>
+          <li>Meanwhile, simmer the farro in salted water for 25 to 30 minutes, until chewy. Drain.</li>
+          <li>Whisk the remaining oil with the vinegar and maple syrup.</li>
+          <li>Massage the kale with half the dressing for 1 minute, until it softens.</li>
+          <li>Toss everything together. Serve warm or cold.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> For a gluten-free version, swap the farro for brown rice or quinoa.</p></aside>
+      </section>
+    </div>
+  </article>
+  </section>
+
+  <section class="category" id="soups" aria-labelledby="soups-h">
+  <h2 id="soups-h">Soups</h2>
+  <article class="recipe" id="chili" data-cook="Sam K." data-level="easy" data-method="stovetop" data-freeze="yes" data-diet="vegan vegetarian gluten-free" aria-labelledby="chili-h">
+    <h3 class="rname" id="chili-h">Black Bean &amp; Sweet Potato Chili</h3>
+    <p class="from">From the Thursday hot bar crew</p>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>6</dd></div>
+      <div><dt>Prep</dt><dd>20 minutes</dd></div>
+      <div><dt>Cook</dt><dd>45 minutes</dd></div>
+      <div><dt>Made by</dt><dd>Sam K.</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy</dd></div>
+      <div><dt>Method</dt><dd>Stovetop</dd></div>
+      <div><dt>Freezes</dt><dd>Yes</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegan</li>
+      <li>Gluten-free</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="chili-ing">
+        <h4 id="chili-ing">Ingredients</h4>
+        <ul>
+          <li>2 tablespoons olive oil</li>
+          <li>1 large onion, diced</li>
+          <li>3 cloves garlic, minced <span class="bulk">(bulk aisle)</span></li>
+          <li>2 medium sweet potatoes, cut into ½-inch cubes <span class="bulk">(produce)</span></li>
+          <li>3 cups cooked black beans (or two 15-ounce cans, rinsed) <span class="bulk">(bulk bins: about 1¼ cups dry)</span></li>
+          <li>1 can (28 ounces) crushed tomatoes</li>
+          <li>1 tablespoon chili powder <span class="bulk">(bulk spices)</span></li>
+          <li>2 teaspoons smoked paprika <span class="bulk">(bulk spices)</span></li>
+          <li>1 teaspoon ground cumin <span class="bulk">(bulk spices)</span></li>
+          <li>2 cups vegetable broth</li>
+          <li>Salt, lime and cilantro to finish</li>
+        </ul>
+      </section>
+      <section aria-labelledby="chili-steps">
+        <h4 id="chili-steps">Steps</h4>
+        <ol>
+          <li>Warm the oil in a large pot over medium heat. Add the onion and cook for 5 minutes, until soft.</li>
+          <li>Add the garlic and spices. Stir for 1 minute, until fragrant.</li>
+          <li>Add the sweet potatoes, tomatoes and broth. Bring to a boil, then lower to a simmer.</li>
+          <li>Cover and cook for 25 minutes, until the sweet potatoes are tender.</li>
+          <li>Stir in the beans and cook 10 minutes more. Season with salt and a squeeze of lime. Top with cilantro.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Buying from the bulk bins? Soak dry beans overnight, then simmer for about an hour before step 1.</p></aside>
+      </section>
+    </div>
+  </article>
+
+  </section>
+
+  <section class="category" id="sandwiches" aria-labelledby="sandwiches-h">
+  <h2 id="sandwiches-h">Sandwiches</h2>
+  <article class="recipe" id="chicken" data-cook="Maria L." data-level="easy" data-method="nocook" data-freeze="no" data-diet="" aria-labelledby="chicken-h">
+    <h3 class="rname" id="chicken-h">Roast Chicken &amp; Apple Sandwich</h3>
+    <p class="from">From the deli counter</p>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>4</dd></div>
+      <div><dt>Prep</dt><dd>10 minutes</dd></div>
+      <div><dt>Cook</dt><dd>None (uses cooked chicken)</dd></div>
+      <div><dt>Made by</dt><dd>Maria L.</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy</dd></div>
+      <div><dt>Method</dt><dd>No cooking</dd></div>
+      <div><dt>Freezes</dt><dd>No</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="al">Contains wheat</li>
+      <li class="al">Contains mustard</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="chicken-ing">
+        <h4 id="chicken-ing">Ingredients</h4>
+        <ul>
+          <li>8 slices sourdough bread <span class="bulk">(bakery)</span></li>
+          <li>2 cups sliced roast chicken <span class="bulk">(deli case)</span></li>
+          <li>1 crisp apple, thinly sliced <span class="bulk">(produce)</span></li>
+          <li>2 handfuls of arugula <span class="bulk">(produce)</span></li>
+          <li>3 tablespoons whole-grain mustard</li>
+          <li>1 tablespoon honey</li>
+        </ul>
+      </section>
+      <section aria-labelledby="chicken-steps">
+        <h4 id="chicken-steps">Steps</h4>
+        <ol>
+          <li>Stir the mustard and honey together.</li>
+          <li>Spread the honey mustard on 4 slices of bread.</li>
+          <li>Layer the chicken, apple and arugula on top.</li>
+          <li>Close with the remaining bread and cut in half.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Toss the apple slices in a little lemon juice so they don't brown in a packed lunch.</p></aside>
+      </section>
+    </div>
+  </article>
+  </section>
+
+  <section class="category" id="mains" aria-labelledby="mains-h">
+  <h2 id="mains-h">Main courses</h2>
+  <article class="recipe" id="mac" data-cook="Jordan T." data-level="hard" data-method="baked stovetop" data-freeze="yes" data-diet="vegetarian potluck" aria-labelledby="mac-h">
+    <h3 class="rname" id="mac-h">Baked Mac &amp; Cheese with Greens</h3>
+    <p class="from">Brought to the fall member potluck</p>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>10 as a side</dd></div>
+      <div><dt>Prep</dt><dd>20 minutes</dd></div>
+      <div><dt>Cook</dt><dd>30 minutes</dd></div>
+      <div><dt>Made by</dt><dd>Jordan T.</dd></div>
+      <div><dt>Difficulty</dt><dd>Hard</dd></div>
+      <div><dt>Method</dt><dd>Baked and Stovetop</dd></div>
+      <div><dt>Freezes</dt><dd>Yes</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegetarian</li>
+      <li class="al">Contains dairy</li>
+      <li class="al">Contains wheat</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="mac-ing">
+        <h4 id="mac-ing">Ingredients</h4>
+        <ul>
+          <li>1 pound elbow pasta <span class="bulk">(bulk bins)</span></li>
+          <li>4 tablespoons butter</li>
+          <li>¼ cup flour</li>
+          <li>3 cups milk</li>
+          <li>3 cups shredded sharp cheddar <span class="bulk">(cheese case)</span></li>
+          <li>4 cups chopped chard or spinach <span class="bulk">(produce)</span></li>
+          <li>½ cup breadcrumbs, salt, pepper and a pinch of mustard powder</li>
+        </ul>
+      </section>
+      <section aria-labelledby="mac-steps">
+        <h4 id="mac-steps">Steps</h4>
+        <ol>
+          <li>Heat the oven to 375°F (190°C). Boil the pasta 2 minutes less than the package says. Drain.</li>
+          <li>Melt the butter in a large pot. Whisk in the flour and cook for 1 minute.</li>
+          <li>Slowly whisk in the milk. Simmer for 5 minutes, until it thickens.</li>
+          <li>Off the heat, stir in 2½ cups of cheese, the mustard, salt and pepper.</li>
+          <li>Fold in the pasta and greens. Spread in a 9 by 13-inch dish.</li>
+          <li>Top with the rest of the cheese and the breadcrumbs. Bake 25 to 30 minutes, until bubbling.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Label your dish at a potluck: write "vegetarian, contains dairy and wheat" on a card next to it.</p></aside>
+      </section>
+    </div>
+  </article>
+
+  </section>
+
+  <section class="category" id="desserts" aria-labelledby="desserts-h">
+  <h2 id="desserts-h">Desserts</h2>
+  <article class="recipe" id="cookies" data-cook="Aisha R." data-level="easy" data-method="baked" data-freeze="yes" data-diet="vegan vegetarian" aria-labelledby="cookies-h">
+    <h3 class="rname" id="cookies-h">Oatmeal Date Cookies</h3>
+    <p class="from">From the co-op bakery</p>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>24 cookies</dd></div>
+      <div><dt>Prep</dt><dd>15 minutes</dd></div>
+      <div><dt>Cook</dt><dd>12 minutes per tray</dd></div>
+      <div><dt>Made by</dt><dd>Aisha R.</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy</dd></div>
+      <div><dt>Method</dt><dd>Baked</dd></div>
+      <div><dt>Freezes</dt><dd>Yes</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegan</li>
+      <li class="al">Contains wheat</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="cookies-ing">
+        <h4 id="cookies-ing">Ingredients</h4>
+        <ul>
+          <li>1½ cups rolled oats <span class="bulk">(bulk bins)</span></li>
+          <li>1 cup all-purpose flour <span class="bulk">(bulk bins)</span></li>
+          <li>1 teaspoon baking soda</li>
+          <li>1 teaspoon cinnamon <span class="bulk">(bulk spices)</span></li>
+          <li>½ teaspoon salt</li>
+          <li>½ cup coconut oil, melted</li>
+          <li>¾ cup brown sugar</li>
+          <li>¼ cup oat milk</li>
+          <li>1 teaspoon vanilla</li>
+          <li>1 cup chopped dates <span class="bulk">(bulk bins)</span></li>
+        </ul>
+      </section>
+      <section aria-labelledby="cookies-steps">
+        <h4 id="cookies-steps">Steps</h4>
+        <ol>
+          <li>Heat the oven to 350°F (175°C). Line two baking sheets with parchment.</li>
+          <li>Mix the oats, flour, baking soda, cinnamon and salt in a bowl.</li>
+          <li>In a second bowl, stir together the oil, sugar, oat milk and vanilla.</li>
+          <li>Combine the wet and dry mixtures, then fold in the dates.</li>
+          <li>Scoop tablespoon-sized balls onto the sheets, 2 inches apart. Bake 11 to 12 minutes, until the edges are golden.</li>
+          <li>Cool on the sheet for 5 minutes before moving.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Our kitchen also uses tree nuts. Ask the bakery if you need a nut-free batch.</p></aside>
+      </section>
+    </div>
+  </article>
+  </section>
+
+  <section class="category" id="bread" aria-labelledby="bread-h">
+  <h2 id="bread-h">Bread</h2>
+  <article class="recipe" id="loaf" data-cook="Sam K." data-level="easy" data-method="baked" data-freeze="yes" data-diet="vegan vegetarian" aria-labelledby="loaf-h">
+    <h3 class="rname" id="loaf-h">No-Knead Whole Wheat Loaf</h3>
+    <p class="from">From the co-op bakery</p>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>1 loaf (12 slices)</dd></div>
+      <div><dt>Prep</dt><dd>10 minutes, plus 12 hours rising</dd></div>
+      <div><dt>Cook</dt><dd>45 minutes</dd></div>
+      <div><dt>Made by</dt><dd>Sam K.</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy</dd></div>
+      <div><dt>Method</dt><dd>Baked</dd></div>
+      <div><dt>Freezes</dt><dd>Yes</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegan</li>
+      <li class="al">Contains wheat</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="loaf-ing">
+        <h4 id="loaf-ing">Ingredients</h4>
+        <ul>
+          <li>2 cups whole wheat flour <span class="bulk">(bulk bins)</span></li>
+          <li>1 cup bread flour <span class="bulk">(bulk bins)</span></li>
+          <li>1½ teaspoons salt</li>
+          <li>½ teaspoon instant yeast <span class="bulk">(bulk aisle)</span></li>
+          <li>1½ cups lukewarm water</li>
+        </ul>
+      </section>
+      <section aria-labelledby="loaf-steps">
+        <h4 id="loaf-steps">Steps</h4>
+        <ol>
+          <li>Stir the flours, salt and yeast together. Add the water and mix until no dry flour is left.</li>
+          <li>Cover the bowl and leave it on the counter for 12 to 18 hours.</li>
+          <li>Heat the oven to 450°F (230°C) with a lidded pot inside for 30 minutes.</li>
+          <li>Shape the dough into a ball on a floured counter. Drop it into the hot pot.</li>
+          <li>Bake covered for 30 minutes, then uncovered for 15, until deep brown.</li>
+          <li>Cool on a rack for an hour before slicing.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Slice the loaf before freezing so you can toast one piece at a time.</p></aside>
+      </section>
+    </div>
+  </article>
+  </section>
+
+  <section class="add-recipe" id="add" aria-labelledby="add-h">
+    <h2 id="add-h" tabindex="-1">Add a recipe</h2>
+    <p>Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+    <form id="recipe-form" novalidate>
+      <div class="err-summary" id="err-summary" tabindex="-1" hidden>
+        <h3>Please fix these before adding the recipe:</h3>
+        <ul></ul>
+      </div>
+
+      <div class="row">
+        <label for="r-name">Recipe name <span aria-hidden="true">*</span></label>
+        <input id="r-name" name="name" required autocomplete="off">
+      </div>
+      <div class="row cat">
+        <label for="r-cat">Category <span aria-hidden="true">*</span></label>
+        <select id="r-cat" name="cat" required>
+          <option value="">Choose a category</option>
+        <option value="appetizers">Appetizers</option>
+        <option value="salads">Salads</option>
+        <option value="soups">Soups</option>
+        <option value="sandwiches">Sandwiches</option>
+        <option value="mains">Main courses</option>
+        <option value="desserts">Desserts</option>
+        <option value="bread">Bread</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="r-from">Where it's from</label>
+        <input id="r-from" name="from" aria-describedby="r-from-hint">
+        <p class="hint" id="r-from-hint">For example: my grandmother, the spring potluck.</p>
+      </div>
+      <div class="row two">
+        <div><label for="r-prep">Prep time</label><input id="r-prep" name="prep"></div>
+        <div><label for="r-time">Cook time</label><input id="r-time" name="time"></div>
+      </div>
+
+      <fieldset class="row">
+        <legend>The recipe is</legend>
+          <label><input type="checkbox" name="diet" value="vegan"> Vegan</label>
+          <label><input type="checkbox" name="diet" value="vegetarian"> Vegetarian</label>
+          <label><input type="checkbox" name="diet" value="gluten-free"> Gluten-free</label>
+          <label><input type="checkbox" name="diet" value="potluck"> From a potluck</label>
+      </fieldset>
+      <fieldset class="row">
+        <legend>How it's cooked</legend>
+          <label><input type="checkbox" name="method" value="baked"> Baked</label>
+          <label><input type="checkbox" name="method" value="stovetop"> Stovetop</label>
+          <label><input type="checkbox" name="method" value="microwave"> Microwave</label>
+          <label><input type="checkbox" name="method" value="nocook"> No cooking</label>
+      </fieldset>
+      <div class="row">
+        <label class="inline"><input type="checkbox" id="r-freeze" name="freeze"> Can be frozen</label>
+      </div>
+      <div class="row">
+        <label for="r-allergens">Allergens</label>
+        <input id="r-allergens" name="allergens" aria-describedby="r-allergens-hint">
+        <p class="hint" id="r-allergens-hint">Separate with commas. For example: wheat, dairy, tree nuts.</p>
+      </div>
+      <div class="row">
+        <label for="r-ings">Ingredients <span aria-hidden="true">*</span></label>
+        <textarea id="r-ings" name="ings" rows="6" required aria-describedby="r-ings-hint"></textarea>
+        <p class="hint" id="r-ings-hint">One ingredient per line, with how much after it. For example: Red lentils, 1 cup</p>
+      </div>
+      <div class="row serves">
+        <label for="r-serves">Serves</label>
+        <input id="r-serves" name="serves" inputmode="numeric" size="4">
+      </div>
+      <div class="row">
+        <label for="r-steps">Steps <span aria-hidden="true">*</span></label>
+        <textarea id="r-steps" name="steps" rows="6" required aria-describedby="r-steps-hint"></textarea>
+        <p class="hint" id="r-steps-hint">One step per line. They will be numbered for you.</p>
+      </div>
+      <div class="row">
+        <label for="r-tip">Tip</label>
+        <input id="r-tip" name="tip">
+      </div>
+      <div class="row two">
+        <div>
+          <label for="r-cook">Made by <span aria-hidden="true">*</span></label>
+          <input id="r-cook" name="cook" required autocomplete="given-name" aria-describedby="r-cook-hint">
+          <p class="hint" id="r-cook-hint">First name is enough.</p>
+        </div>
+        <div>
+          <label for="r-date">Date</label>
+          <input type="date" id="r-date" name="date">
+        </div>
+      </div>
+      <div class="form-end">
+        <button type="submit" class="submit">Add to the recipe book</button>
+        <a class="to-top" href="#top">Back to the top of the page</a>
+      </div>
+    </form>
+  </section>
+
+  <footer class="page-foot">
+    <p>Notes in parentheses show where to find an ingredient in the store.</p>
+    <p>Have a recipe to share? Leave it at the desk.</p>
+    <p><strong>This is a sample recipe book for presentation.</strong> The recipes have not been kitchen-tested.</p>
+  </footer>
+</main>
+
+<script>
+  // Dietary filter: a recipe shows only if it matches every checked box.
+  const boxes = document.querySelectorAll('.filters input');
+  const allRecipes = () => document.querySelectorAll('article.recipe');
+  const status = document.querySelector('.filter-status');
+  const search = document.getElementById('recipe-search');
+  const fFreeze = document.getElementById('f-freeze');
+  function applyFilters() {
+    const wanted = [...boxes].filter(b => b.checked).map(b => b.value);
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const methods = [...document.querySelectorAll('input[name=f-method]:checked')].map(b => b.value);
+    let shown = 0;
+    const recipes = allRecipes();
+    recipes.forEach(r => {
+      const diet = r.dataset.diet.split(' ');
+      const text = r.textContent.toLowerCase();
+      const ok = wanted.every(w => diet.includes(w))
+        && words.every(w => text.includes(w))
+        && methods.every(m => r.dataset.method.split(' ').includes(m))
+        && (!fFreeze.checked || r.dataset.freeze === 'yes');
+      r.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.querySelectorAll('section.category').forEach(c => {
+      const any = c.querySelector('article.recipe:not([hidden])');
+      c.hidden = !any;
+      const link = document.querySelector('nav.toc a[href="#' + c.id + '"]');
+      if (link) link.closest('li').hidden = !any;
+    });
+    const extra = methods.length || fFreeze.checked;
+    status.textContent = (wanted.length || words.length || extra)
+      ? (shown ? 'Showing ' + shown + ' of ' + recipes.length + ' recipes.' : 'No recipes match.')
+      : '';
+  }
+  boxes.forEach(b => b.addEventListener('change', applyFilters));
+  search.addEventListener('input', applyFilters);
+  document.querySelectorAll('.more input')
+    .forEach(el => el.addEventListener('change', applyFilters));
+  // "All" clears every filter, shows every recipe, then jumps to the first one.
+  document.querySelector('.show-all').addEventListener('click', () => {
+    boxes.forEach(b => { b.checked = false; });
+    search.value = '';
+    fFreeze.checked = false;
+    document.querySelectorAll('input[name=f-method]').forEach(b => { b.checked = false; });
+    applyFilters();
+    status.textContent = 'Showing all ' + allRecipes().length + ' recipes.';
+  });
+</script>
+
+<script>
+  // Add-a-recipe form: builds the recipe into its section and keeps it on this device.
+  const KEY = 'cityGardenRecipes';
+  const form = document.getElementById('recipe-form');
+  const summary = document.getElementById('err-summary');
+  const METHOD = { baked: 'Baked', stovetop: 'Stovetop', microwave: 'Microwave', nocook: 'No cooking' };
+  const DIET = { vegan: 'Vegan', vegetarian: 'Vegetarian', 'gluten-free': 'Gluten-free' };
+
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+    kids.flat().forEach(k => e.append(k));   // text is added as text, never as HTML
+    return e;
+  }
+  const lines = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+  function niceDate(v) {
+    if (!v) return '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);   // what a date picker gives
+    if (!m) return v;                                  // older browsers: keep what was typed
+    return new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
+  function buildRecipe(r) {
+    const id = r.id;
+    const diet = [...r.diet];
+    if (diet.includes('vegan') && !diet.includes('vegetarian')) diet.push('vegetarian');
+    const facts = el('dl', { class: 'facts' });
+    [['Serves', r.serves], ['Prep', r.prep], ['Cook', r.time], ['Made by', r.cook],
+     ['Method', r.method.map(m => METHOD[m]).join(' and ')], ['Freezes', r.freeze ? 'Yes' : 'No'],
+     ['Date', niceDate(r.date)]]
+      .filter(([, v]) => v)
+      .forEach(([k, v]) => facts.append(el('div', {}, el('dt', {}, k), el('dd', {}, v))));
+    const tags = el('ul', { class: 'tags', 'aria-label': 'Dietary and allergen labels' });
+    r.diet.filter(d => DIET[d]).forEach(d => tags.append(el('li', { class: d === 'gluten-free' ? '' : 'vg' }, DIET[d])));
+    r.allergens.forEach(a => tags.append(el('li', { class: 'al' }, 'Contains ' + a)));
+    const remove = el('button', { type: 'button', class: 'remove' }, 'Remove');
+    remove.addEventListener('click', () => {
+      if (!confirm('Remove "' + r.name + '" from this device?')) return;
+      save(load().filter(x => x.id !== id));
+      art.remove();
+      applyFilters();
+      status.textContent = '"' + r.name + '" was removed.';
+      document.getElementById('add-h').focus();
+    });
+    const art = el('article', {
+        class: 'recipe', id, 'aria-labelledby': id + '-h', 'data-cook': r.cook,
+        'data-method': r.method.join(' '), 'data-freeze': r.freeze ? 'yes' : 'no', 'data-diet': diet.join(' ') },
+      el('h3', { class: 'rname', id: id + '-h', tabindex: '-1' }, r.name),
+      r.from ? el('p', { class: 'from' }, 'From ' + r.from) : '',
+      facts, tags,
+      el('div', { class: 'cols' },
+        el('section', { 'aria-labelledby': id + '-ing' },
+          el('h4', { id: id + '-ing' }, 'Ingredients'),
+          el('ul', {}, r.ings.map(i => el('li', {}, i)))),
+        el('section', { 'aria-labelledby': id + '-steps' },
+          el('h4', { id: id + '-steps' }, 'Steps'),
+          el('ol', {}, r.steps.map(x => el('li', {}, x))),
+          r.tip ? el('aside', { class: 'tip', 'aria-label': 'Tip' }, el('p', {}, el('strong', {}, 'Tip: '), r.tip)) : '')),
+      el('p', { class: 'added-note' }, 'Added on this device. ', remove));
+    document.getElementById(r.cat).append(art);
+    return art;
+  }
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} }
+
+  function showErrors(errs) {
+    form.querySelectorAll('.field-err').forEach(e => e.remove());
+    form.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); });
+    const list = summary.querySelector('ul');
+    list.innerHTML = '';
+    errs.forEach(([input, msg]) => {
+      input.setAttribute('aria-invalid', 'true');
+      const id = input.id + '-err';
+      const p = el('p', { class: 'field-err', id }, msg);
+      input.after(p);
+      input.setAttribute('aria-describedby', [id, ...(input.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== id)].join(' '));
+      list.append(el('li', {}, el('a', { href: '#' + input.id }, msg)));
+    });
+    summary.hidden = !errs.length;
+    if (errs.length) summary.focus();
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements;
+    const errs = [];
+    if (!f.name.value.trim()) errs.push([f.name, 'Enter the recipe name.']);
+    if (!f.cat.value) errs.push([f.cat, 'Choose a category.']);
+    if (!f.cook.value.trim()) errs.push([f.cook, 'Enter who made it.']);
+    if (!lines(f.ings.value).length) errs.push([f.ings, 'Add at least one ingredient.']);
+    if (!lines(f.steps.value).length) errs.push([f.steps, 'Add at least one step.']);
+    showErrors(errs);
+    if (errs.length) return;
+    const checked = n => [...form.querySelectorAll('input[name=' + n + ']:checked')].map(b => b.value);
+    const r = {
+      id: 'user-' + Date.now(),
+      name: f.name.value.trim(), cat: f.cat.value, cook: f.cook.value.trim(),
+      from: f.from.value.trim(), serves: f.serves.value.trim(), prep: f.prep.value.trim(), time: f.time.value.trim(),
+      diet: checked('diet'), method: checked('method'), freeze: f.freeze.checked,
+      allergens: f.allergens.value.split(',').map(x => x.trim()).filter(Boolean),
+      ings: lines(f.ings.value), steps: lines(f.steps.value), tip: f.tip.value.trim(), date: f.date.value
+    };
+    save([...load(), r]);
+    const art = buildRecipe(r);
+    if (window.addPrintRow) window.addPrintRow(art);
+    form.reset();
+    document.querySelector('.show-all').click();      // clear filters so the new recipe shows
+    status.textContent = '"' + r.name + '" was added to ' + document.getElementById(r.cat + '-h').textContent + '.';
+    art.scrollIntoView();
+    art.querySelector('h3').focus();
+  });
+
+  // Date defaults to today (and returns to today when the form resets).
+  const d = new Date();
+  form.elements.date.defaultValue = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  load().forEach(buildRecipe);
+  applyFilters();
+</script>
+
+
+<script>
+  // Print buttons: set the paper size, switch layout, print, then tidy up.
+  const PRINT = {
+    '3x5':    { page: '5in 3in',    margin: '0.2in',  cls: 'print-card print-3x5' },
+    '4x6':    { page: '6in 4in',    margin: '0.25in', cls: 'print-card print-4x6' },
+    'letter': { page: '8.5in 11in', margin: '0.6in',  cls: 'print-letter' }
+  };
+  const pageStyle = document.head.appendChild(document.createElement('style'));
+  function printAs(size, article) {
+    const p = PRINT[size];
+    pageStyle.textContent = '@page { size: ' + p.page + '; margin: ' + p.margin + '; }';
+    document.body.className = p.cls + (article ? ' print-one' : '');
+    if (article) {
+      article.classList.add('print-target');
+      article.closest('section.category').classList.add('print-target-section');
+    }
+    window.print();
+  }
+  window.addEventListener('afterprint', () => {
+    document.body.className = '';
+    pageStyle.textContent = '';
+    document.querySelectorAll('.print-target, .print-target-section')
+      .forEach(a => a.classList.remove('print-target', 'print-target-section'));
+  });
+
+  // "Print this recipe" buttons on every recipe, including ones added with the form.
+  const LABELS = { '3x5': ['3 × 5', 'a 3 × 5 inch card'], '4x6': ['4 × 6', 'a 4 × 6 inch card'], 'letter': ['8.5 × 11', 'an 8.5 × 11 inch page'] };
+  window.addPrintRow = article => {
+    if (article.querySelector('.recipe-print')) return;
+    const name = article.querySelector('h3').textContent;
+    const row = document.createElement('div');
+    row.className = 'recipe-print';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Print ' + name);
+    row.append('Print this recipe:');
+    Object.entries(LABELS).forEach(([size, [text, long]]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'print-btn';
+      b.textContent = text;
+      b.setAttribute('aria-label', 'Print ' + name + ' on ' + long);
+      b.addEventListener('click', () => printAs(size, article));
+      row.append(b);
+    });
+    const note = article.querySelector('.added-note');
+    note ? note.before(row) : article.append(row);
+  };
+  document.querySelectorAll('article.recipe').forEach(window.addPrintRow);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
