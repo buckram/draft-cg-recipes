@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>City Garden Co-op – Sample Recipe Book</title>
+<title>Food Co-op – Sample Recipe Book</title>
 <meta name="claude:search" content="A draft community recipe book laid out like a shared document. Readers jump to categories such as soups or desserts, filter by vegan, vegetarian, gluten-free, cooking method or freezing, search by ingredient or cook, add their own recipe with a form, and print a single recipe as a card or page.">
 <style>
   :root {
@@ -221,7 +221,7 @@
     body.print-card article.recipe { page-break-before: always; break-before: page; margin: 0; padding: 0; }
     body.print-card section.category:first-of-type article.recipe:first-of-type { page-break-before: auto; break-before: auto; }
     body.print-card article.recipe::before {
-      content: "City Garden Co-op · DRAFT"; display: block;
+      content: "Food Co-op · DRAFT"; display: block;
       color: #c2185b; font-weight: bold; letter-spacing: .1em; margin-bottom: .04in;
     }
     body.print-card .rname { margin: 0 0 .04in !important; color: var(--leaf); }
@@ -258,7 +258,7 @@
 
 <main id="book" tabindex="-1">
   <header class="masthead">
-    <h1>City Garden Co-op</h1>
+    <h1>Food Co-op</h1>
     <p class="draft">DRAFT</p>
   </header>
 
@@ -443,43 +443,46 @@
 
   <section class="category" id="sandwiches" aria-labelledby="sandwiches-h">
   <h2 id="sandwiches-h">Sandwiches</h2>
-  <article class="recipe" id="chicken" data-cook="Maria L." data-level="easy" data-method="nocook" data-freeze="no" data-diet="" aria-labelledby="chicken-h">
-    <h3 class="rname" id="chicken-h">Roast Chicken &amp; Apple Sandwich</h3>
-    <p class="from">From the deli counter</p>
+  <article class="recipe" id="eggplant" data-cook="Maria L." data-level="easy" data-method="baked" data-freeze="no" data-diet="vegan vegetarian" aria-labelledby="eggplant-h">
+    <h3 class="rname" id="eggplant-h">Roasted Eggplant &amp; Hummus Sandwich</h3>
+    <p class="from">From the produce aisle</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>4</dd></div>
       <div><dt>Prep</dt><dd>10 minutes</dd></div>
-      <div><dt>Cook</dt><dd>None (uses cooked chicken)</dd></div>
+      <div><dt>Cook</dt><dd>25 minutes</dd></div>
       <div><dt>Made by</dt><dd>Maria L.</dd></div>
       <div><dt>Difficulty</dt><dd>Easy</dd></div>
-      <div><dt>Method</dt><dd>No cooking</dd></div>
+      <div><dt>Method</dt><dd>Baked</dd></div>
       <div><dt>Freezes</dt><dd>No</dd></div>
     </dl>
     <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegan</li>
       <li class="al">Contains wheat</li>
-      <li class="al">Contains mustard</li>
+      <li class="al">Contains sesame</li>
     </ul>
     <div class="cols">
-      <section aria-labelledby="chicken-ing">
-        <h4 id="chicken-ing">Ingredients</h4>
+      <section aria-labelledby="eggplant-ing">
+        <h4 id="eggplant-ing">Ingredients</h4>
         <ul>
+          <li>1 large eggplant, cut into &frac12;-inch rounds <span class="bulk">(produce)</span></li>
+          <li>3 tablespoons olive oil <span class="bulk">(bulk oils)</span></li>
+          <li>&frac12; teaspoon salt</li>
           <li>8 slices sourdough bread <span class="bulk">(bakery)</span></li>
-          <li>2 cups sliced roast chicken <span class="bulk">(deli case)</span></li>
-          <li>1 crisp apple, thinly sliced <span class="bulk">(produce)</span></li>
-          <li>2 handfuls of arugula <span class="bulk">(produce)</span></li>
-          <li>3 tablespoons whole-grain mustard</li>
-          <li>1 tablespoon honey</li>
+          <li>&frac34; cup hummus <span class="bulk">(deli case)</span></li>
+          <li>1 roasted red pepper from a jar, sliced <span class="bulk">(canned goods)</span></li>
+          <li>2 handfuls of baby spinach <span class="bulk">(produce)</span></li>
         </ul>
       </section>
-      <section aria-labelledby="chicken-steps">
-        <h4 id="chicken-steps">Steps</h4>
+      <section aria-labelledby="eggplant-steps">
+        <h4 id="eggplant-steps">Steps</h4>
         <ol>
-          <li>Stir the mustard and honey together.</li>
-          <li>Spread the honey mustard on 4 slices of bread.</li>
-          <li>Layer the chicken, apple and arugula on top.</li>
-          <li>Close with the remaining bread and cut in half.</li>
+          <li>Heat the oven to 425&deg;F.</li>
+          <li>Brush the eggplant with olive oil, sprinkle with salt and spread on a baking sheet.</li>
+          <li>Roast for 20 to 25 minutes, turning once, until soft and browned.</li>
+          <li>Spread hummus on 4 slices of bread.</li>
+          <li>Layer the eggplant, red pepper and spinach on top, close with the remaining bread and cut in half.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Toss the apple slices in a little lemon juice so they don't brown in a packed lunch.</p></aside>
+        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Roast the eggplant a day ahead. It keeps in the fridge for 4 days and is good cold.</p></aside>
       </section>
     </div>
   </article>
