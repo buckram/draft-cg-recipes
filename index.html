@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Food Co-op – Sample Recipe Book</title>
+<title>Food Coop Recipes</title>
 <meta name="claude:search" content="A draft community recipe book laid out like a shared document. Readers jump to categories such as soups or desserts, filter by vegan, vegetarian, gluten-free, cooking method or freezing, search by ingredient or cook, add their own recipe with a form, and print a single recipe as a card or page.">
 <style>
   :root {
@@ -103,7 +103,7 @@
   .masthead .draft { margin: .2rem 0 0; font-size: .8rem; font-weight: bold; letter-spacing: .15em; color: #c2185b; }
   .masthead h1 { font-size: 2rem; margin: 0; color: var(--leaf); }
   .masthead p { margin: .3rem 0 0; color: var(--muted); }
-  nav.toc { margin: 1.5rem 0; padding: .75rem 1.25rem; background: #eef4fc; border-left: 5px solid var(--accent); }
+  nav.toc { margin: 1.5rem 0; padding: .75rem 1.25rem; background: #eef4fc; }
   /* At least 3 inches of white space, more on tall screens, so the recipes start below the first screen */
   nav.toc { margin-bottom: max(18rem, 60vh) !important; }
   nav.toc h2 { font-size: 1.1rem; margin: 0 0 .4rem; }
@@ -192,10 +192,27 @@
   .print-btn:hover { background: #f1f3f4; }
   .recipe-print { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .88rem; color: var(--muted); }
   .recipe-print .print-btn { font-size: .82rem; padding: .15rem .7rem; }
+  .results { margin-top: .9rem; }
+  .results label { display: block; font-weight: 600; font-size: .95rem; }
+  .results textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; padding: .45rem .55rem;
+    font: inherit; font-size: 1rem; border: 1px solid #8a8a8a; border-radius: 4px; resize: vertical; }
+  .results .hint { margin: .2rem 0 0; font-size: .85rem; color: var(--muted); }
+  .results .hint a { color: var(--accent); }
+  .results .share-note { margin: .35rem 0 0; padding: .45rem .7rem; font-size: .85rem; background: #f4f6f8; border: 1px solid #d5dbe1; border-radius: 6px; }
+  .results .res-actions { margin-top: .45rem; }
+  .res-btn { font: inherit; font-size: .85rem; background: #fff; color: var(--ink); border: 1px solid #747775;
+    border-radius: 999px; padding: .15rem .8rem; margin-right: .4rem; cursor: pointer; }
+  .res-btn:hover { background: #f1f3f4; }
+  .results .entries { list-style: none; margin: .5rem 0 0; padding: 0; }
+  .results .entry { border-top: 1px solid #e3e3e3; padding: .55rem 0; }
+  .results .entry-text { margin: 0; white-space: pre-wrap; }
+  .results .entry-meta { margin: .15rem 0 0; font-size: .82rem; color: var(--muted); }
+  .results .entry-tools, .results .confirm { display: block; margin: .35rem 0 0; font-size: .85rem; }
+  .results .saved { margin: .1rem 0 0; min-height: 1.2em; font-size: .85rem; color: var(--leaf); }
 
   /* ---------- Printing ---------- */
   @media print {
-    nav.toc, .recipe-print, .added-note, .err-summary { display: none !important; }
+    nav.toc, .recipe-print, .results, .added-note, .err-summary { display: none !important; }
     /* Printing one recipe: hide every other recipe and empty sections */
     body.print-one article.recipe:not(.print-target),
     body.print-one section.category:not(.print-target-section),
@@ -221,7 +238,7 @@
     body.print-card article.recipe { page-break-before: always; break-before: page; margin: 0; padding: 0; }
     body.print-card section.category:first-of-type article.recipe:first-of-type { page-break-before: auto; break-before: auto; }
     body.print-card article.recipe::before {
-      content: "Food Co-op · DRAFT"; display: block;
+      content: "Food Coop Recipes · DRAFT"; display: block;
       color: #c2185b; font-weight: bold; letter-spacing: .1em; margin-bottom: .04in;
     }
     body.print-card .rname { margin: 0 0 .04in !important; color: var(--leaf); }
@@ -258,7 +275,7 @@
 
 <main id="book" tabindex="-1">
   <header class="masthead">
-    <h1>Food Co-op</h1>
+    <h1>Food Coop Recipes</h1>
     <p class="draft">DRAFT</p>
   </header>
 
@@ -304,7 +321,6 @@
   <h2 id="appetizers-h">Appetizers</h2>
   <article class="recipe" id="dip" data-cook="Maria L." data-level="easy" data-method="nocook" data-freeze="yes" data-diet="vegan vegetarian gluten-free" aria-labelledby="dip-h">
     <h3 class="rname" id="dip-h">White Bean &amp; Herb Dip</h3>
-    <p class="from">From the deli counter</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>8 as a snack</dd></div>
       <div><dt>Prep</dt><dd>10 minutes</dd></div>
@@ -322,11 +338,11 @@
       <section aria-labelledby="dip-ing">
         <h4 id="dip-ing">Ingredients</h4>
         <ul>
-          <li>3 cups cooked white beans <span class="bulk">(bulk bins: about 1 cup dry)</span></li>
+          <li>3 cups cooked white beans <span class="bulk">(about 1 cup dry)</span></li>
           <li>1 clove garlic</li>
           <li>Juice of 1 lemon</li>
           <li>3 tablespoons olive oil</li>
-          <li>A handful of parsley and dill <span class="bulk">(produce)</span></li>
+          <li>A handful of parsley and dill</li>
           <li>Salt and pepper</li>
         </ul>
       </section>
@@ -337,7 +353,7 @@
           <li>Add a splash of water if it is too thick. Season to taste.</li>
           <li>Serve with sliced vegetables or crackers.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> It keeps for 4 days in the fridge.</p></aside>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> It keeps for 4 days in the fridge.</p></aside>
       </section>
     </div>
   </article>
@@ -347,7 +363,7 @@
   <h2 id="salads-h">Salads</h2>
   <article class="recipe" id="grain" data-cook="Dev P." data-level="easy" data-method="baked stovetop" data-freeze="no" data-diet="vegan vegetarian potluck" aria-labelledby="grain-h">
     <h3 class="rname" id="grain-h">Harvest Grain Salad</h3>
-    <p class="from">From a member potluck</p>
+    <p class="from">From a potluck, April 17, 2027</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>4 as a main</dd></div>
       <div><dt>Prep</dt><dd>25 minutes</dd></div>
@@ -365,11 +381,11 @@
       <section aria-labelledby="grain-ing">
         <h4 id="grain-ing">Ingredients</h4>
         <ul>
-          <li>1 cup farro <span class="bulk">(bulk bins)</span></li>
-          <li>1 small butternut squash, peeled and cubed <span class="bulk">(produce)</span></li>
-          <li>4 cups chopped kale <span class="bulk">(produce)</span></li>
-          <li>⅓ cup dried cranberries <span class="bulk">(bulk bins)</span></li>
-          <li>¼ cup toasted pumpkin seeds <span class="bulk">(bulk bins)</span></li>
+          <li>1 cup farro</li>
+          <li>1 small butternut squash, peeled and cubed</li>
+          <li>4 cups chopped kale</li>
+          <li>⅓ cup dried cranberries</li>
+          <li>¼ cup toasted pumpkin seeds</li>
           <li>3 tablespoons olive oil</li>
           <li>2 tablespoons apple cider vinegar</li>
           <li>1 teaspoon maple syrup, salt and pepper</li>
@@ -384,7 +400,7 @@
           <li>Massage the kale with half the dressing for 1 minute, until it softens.</li>
           <li>Toss everything together. Serve warm or cold.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> For a gluten-free version, swap the farro for brown rice or quinoa.</p></aside>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> For a gluten-free version, swap the farro for brown rice or quinoa.</p></aside>
       </section>
     </div>
   </article>
@@ -394,7 +410,6 @@
   <h2 id="soups-h">Soups</h2>
   <article class="recipe" id="chili" data-cook="Sam K." data-level="easy" data-method="stovetop" data-freeze="yes" data-diet="vegan vegetarian gluten-free" aria-labelledby="chili-h">
     <h3 class="rname" id="chili-h">Black Bean &amp; Sweet Potato Chili</h3>
-    <p class="from">From the Thursday hot bar crew</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>6</dd></div>
       <div><dt>Prep</dt><dd>20 minutes</dd></div>
@@ -414,13 +429,13 @@
         <ul>
           <li>2 tablespoons olive oil</li>
           <li>1 large onion, diced</li>
-          <li>3 cloves garlic, minced <span class="bulk">(bulk aisle)</span></li>
-          <li>2 medium sweet potatoes, cut into ½-inch cubes <span class="bulk">(produce)</span></li>
-          <li>3 cups cooked black beans (or two 15-ounce cans, rinsed) <span class="bulk">(bulk bins: about 1¼ cups dry)</span></li>
+          <li>3 cloves garlic, minced</li>
+          <li>2 medium sweet potatoes, cut into ½-inch cubes</li>
+          <li>3 cups cooked black beans (or two 15-ounce cans, rinsed) <span class="bulk">(about 1¼ cups dry)</span></li>
           <li>1 can (28 ounces) crushed tomatoes</li>
-          <li>1 tablespoon chili powder <span class="bulk">(bulk spices)</span></li>
-          <li>2 teaspoons smoked paprika <span class="bulk">(bulk spices)</span></li>
-          <li>1 teaspoon ground cumin <span class="bulk">(bulk spices)</span></li>
+          <li>1 tablespoon chili powder</li>
+          <li>2 teaspoons smoked paprika</li>
+          <li>1 teaspoon ground cumin</li>
           <li>2 cups vegetable broth</li>
           <li>Salt, lime and cilantro to finish</li>
         </ul>
@@ -434,7 +449,7 @@
           <li>Cover and cook for 25 minutes, until the sweet potatoes are tender.</li>
           <li>Stir in the beans and cook 10 minutes more. Season with salt and a squeeze of lime. Top with cilantro.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Buying from the bulk bins? Soak dry beans overnight, then simmer for about an hour before step 1.</p></aside>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> Using dry beans? Soak them overnight, then simmer for about an hour before step 1.</p></aside>
       </section>
     </div>
   </article>
@@ -445,7 +460,6 @@
   <h2 id="sandwiches-h">Sandwiches</h2>
   <article class="recipe" id="eggplant" data-cook="Maria L." data-level="easy" data-method="baked" data-freeze="no" data-diet="vegan vegetarian" aria-labelledby="eggplant-h">
     <h3 class="rname" id="eggplant-h">Roasted Eggplant &amp; Hummus Sandwich</h3>
-    <p class="from">From the produce aisle</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>4</dd></div>
       <div><dt>Prep</dt><dd>10 minutes</dd></div>
@@ -464,13 +478,13 @@
       <section aria-labelledby="eggplant-ing">
         <h4 id="eggplant-ing">Ingredients</h4>
         <ul>
-          <li>1 large eggplant, cut into &frac12;-inch rounds <span class="bulk">(produce)</span></li>
-          <li>3 tablespoons olive oil <span class="bulk">(bulk oils)</span></li>
+          <li>1 large eggplant, cut into &frac12;-inch rounds</li>
+          <li>3 tablespoons olive oil</li>
           <li>&frac12; teaspoon salt</li>
-          <li>8 slices sourdough bread <span class="bulk">(bakery)</span></li>
-          <li>&frac34; cup hummus <span class="bulk">(deli case)</span></li>
-          <li>1 roasted red pepper from a jar, sliced <span class="bulk">(canned goods)</span></li>
-          <li>2 handfuls of baby spinach <span class="bulk">(produce)</span></li>
+          <li>8 slices sourdough bread</li>
+          <li>&frac34; cup hummus</li>
+          <li>1 roasted red pepper from a jar, sliced</li>
+          <li>2 handfuls of baby spinach</li>
         </ul>
       </section>
       <section aria-labelledby="eggplant-steps">
@@ -482,7 +496,7 @@
           <li>Spread hummus on 4 slices of bread.</li>
           <li>Layer the eggplant, red pepper and spinach on top, close with the remaining bread and cut in half.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Roast the eggplant a day ahead. It keeps in the fridge for 4 days and is good cold.</p></aside>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> Roast the eggplant a day ahead. It keeps in the fridge for 4 days and is good cold.</p></aside>
       </section>
     </div>
   </article>
@@ -492,7 +506,7 @@
   <h2 id="mains-h">Main courses</h2>
   <article class="recipe" id="mac" data-cook="Jordan T." data-level="hard" data-method="baked stovetop" data-freeze="yes" data-diet="vegetarian potluck" aria-labelledby="mac-h">
     <h3 class="rname" id="mac-h">Baked Mac &amp; Cheese with Greens</h3>
-    <p class="from">Brought to the fall member potluck</p>
+    <p class="from">From a potluck, May 15, 2027</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>10 as a side</dd></div>
       <div><dt>Prep</dt><dd>20 minutes</dd></div>
@@ -511,12 +525,12 @@
       <section aria-labelledby="mac-ing">
         <h4 id="mac-ing">Ingredients</h4>
         <ul>
-          <li>1 pound elbow pasta <span class="bulk">(bulk bins)</span></li>
+          <li>1 pound elbow pasta</li>
           <li>4 tablespoons butter</li>
           <li>¼ cup flour</li>
           <li>3 cups milk</li>
-          <li>3 cups shredded sharp cheddar <span class="bulk">(cheese case)</span></li>
-          <li>4 cups chopped chard or spinach <span class="bulk">(produce)</span></li>
+          <li>3 cups shredded sharp cheddar</li>
+          <li>4 cups chopped chard or spinach</li>
           <li>½ cup breadcrumbs, salt, pepper and a pinch of mustard powder</li>
         </ul>
       </section>
@@ -530,7 +544,7 @@
           <li>Fold in the pasta and greens. Spread in a 9 by 13-inch dish.</li>
           <li>Top with the rest of the cheese and the breadcrumbs. Bake 25 to 30 minutes, until bubbling.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Label your dish at a potluck: write "vegetarian, contains dairy and wheat" on a card next to it.</p></aside>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> You can assemble it a day ahead and refrigerate it. Add about 10 minutes to the baking time.</p></aside>
       </section>
     </div>
   </article>
@@ -541,7 +555,6 @@
   <h2 id="desserts-h">Desserts</h2>
   <article class="recipe" id="cookies" data-cook="Aisha R." data-level="easy" data-method="baked" data-freeze="yes" data-diet="vegan vegetarian" aria-labelledby="cookies-h">
     <h3 class="rname" id="cookies-h">Oatmeal Date Cookies</h3>
-    <p class="from">From the co-op bakery</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>24 cookies</dd></div>
       <div><dt>Prep</dt><dd>15 minutes</dd></div>
@@ -559,16 +572,16 @@
       <section aria-labelledby="cookies-ing">
         <h4 id="cookies-ing">Ingredients</h4>
         <ul>
-          <li>1½ cups rolled oats <span class="bulk">(bulk bins)</span></li>
-          <li>1 cup all-purpose flour <span class="bulk">(bulk bins)</span></li>
+          <li>1½ cups rolled oats</li>
+          <li>1 cup all-purpose flour</li>
           <li>1 teaspoon baking soda</li>
-          <li>1 teaspoon cinnamon <span class="bulk">(bulk spices)</span></li>
+          <li>1 teaspoon cinnamon</li>
           <li>½ teaspoon salt</li>
           <li>½ cup coconut oil, melted</li>
           <li>¾ cup brown sugar</li>
           <li>¼ cup oat milk</li>
           <li>1 teaspoon vanilla</li>
-          <li>1 cup chopped dates <span class="bulk">(bulk bins)</span></li>
+          <li>1 cup chopped dates</li>
         </ul>
       </section>
       <section aria-labelledby="cookies-steps">
@@ -581,7 +594,7 @@
           <li>Scoop tablespoon-sized balls onto the sheets, 2 inches apart. Bake 11 to 12 minutes, until the edges are golden.</li>
           <li>Cool on the sheet for 5 minutes before moving.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Our kitchen also uses tree nuts. Ask the bakery if you need a nut-free batch.</p></aside>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> Store in an airtight container for up to 5 days.</p></aside>
       </section>
     </div>
   </article>
@@ -591,7 +604,6 @@
   <h2 id="bread-h">Bread</h2>
   <article class="recipe" id="loaf" data-cook="Sam K." data-level="easy" data-method="baked" data-freeze="yes" data-diet="vegan vegetarian" aria-labelledby="loaf-h">
     <h3 class="rname" id="loaf-h">No-Knead Whole Wheat Loaf</h3>
-    <p class="from">From the co-op bakery</p>
     <dl class="facts">
       <div><dt>Serves</dt><dd>1 loaf (12 slices)</dd></div>
       <div><dt>Prep</dt><dd>10 minutes, plus 12 hours rising</dd></div>
@@ -609,10 +621,10 @@
       <section aria-labelledby="loaf-ing">
         <h4 id="loaf-ing">Ingredients</h4>
         <ul>
-          <li>2 cups whole wheat flour <span class="bulk">(bulk bins)</span></li>
-          <li>1 cup bread flour <span class="bulk">(bulk bins)</span></li>
+          <li>2 cups whole wheat flour</li>
+          <li>1 cup bread flour</li>
           <li>1½ teaspoons salt</li>
-          <li>½ teaspoon instant yeast <span class="bulk">(bulk aisle)</span></li>
+          <li>½ teaspoon instant yeast</li>
           <li>1½ cups lukewarm water</li>
         </ul>
       </section>
@@ -626,7 +638,7 @@
           <li>Bake covered for 30 minutes, then uncovered for 15, until deep brown.</li>
           <li>Cool on a rack for an hour before slicing.</li>
         </ol>
-        <aside class="tip" aria-label="Tip"><p><strong>Tip:</strong> Slice the loaf before freezing so you can toast one piece at a time.</p></aside>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> Slice the loaf before freezing so you can toast one piece at a time.</p></aside>
       </section>
     </div>
   </article>
@@ -661,7 +673,7 @@
       <div class="row">
         <label for="r-from">Where it's from</label>
         <input id="r-from" name="from" aria-describedby="r-from-hint">
-        <p class="hint" id="r-from-hint">For example: my grandmother, the spring potluck.</p>
+        <p class="hint" id="r-from-hint">A country, a region, a potluck, a special person, event...</p>
       </div>
       <div class="row two">
         <div><label for="r-prep">Prep time</label><input id="r-prep" name="prep"></div>
@@ -705,13 +717,13 @@
         <p class="hint" id="r-steps-hint">One step per line. They will be numbered for you.</p>
       </div>
       <div class="row">
-        <label for="r-tip">Tip</label>
+        <label for="r-tip">Tip(s)</label>
         <input id="r-tip" name="tip">
       </div>
       <div class="row two">
         <div>
-          <label for="r-cook">Made by <span aria-hidden="true">*</span></label>
-          <input id="r-cook" name="cook" required autocomplete="given-name" aria-describedby="r-cook-hint">
+          <label for="r-cook">Made by</label>
+          <input id="r-cook" name="cook" autocomplete="given-name" aria-describedby="r-cook-hint">
           <p class="hint" id="r-cook-hint">First name is enough.</p>
         </div>
         <div>
@@ -720,15 +732,13 @@
         </div>
       </div>
       <div class="form-end">
-        <button type="submit" class="submit">Add to the recipe book</button>
+        <button type="submit" class="submit">Add to our recipe collection</button>
         <a class="to-top" href="#top">Back to the top of the page</a>
       </div>
     </form>
   </section>
 
   <footer class="page-foot">
-    <p>Notes in parentheses show where to find an ingredient in the store.</p>
-    <p>Have a recipe to share? Leave it at the desk.</p>
     <p><strong>This is a sample recipe book for presentation.</strong> The recipes have not been kitchen-tested.</p>
   </footer>
 </main>
@@ -748,7 +758,8 @@
     const recipes = allRecipes();
     recipes.forEach(r => {
       const diet = r.dataset.diet.split(' ');
-      const text = r.textContent.toLowerCase();
+      const text = Array.prototype.filter.call(r.children, c => !c.matches('.recipe-print, .results, .added-note'))
+        .map(c => c.textContent).join(' ').toLowerCase();
       const ok = wanted.every(w => diet.includes(w))
         && words.every(w => text.includes(w))
         && methods.every(m => r.dataset.method.split(' ').includes(m))
@@ -839,8 +850,9 @@
         el('section', { 'aria-labelledby': id + '-steps' },
           el('h4', { id: id + '-steps' }, 'Steps'),
           el('ol', {}, r.steps.map(x => el('li', {}, x))),
-          r.tip ? el('aside', { class: 'tip', 'aria-label': 'Tip' }, el('p', {}, el('strong', {}, 'Tip: '), r.tip)) : '')),
-      el('p', { class: 'added-note' }, 'Added on this device. ', remove));
+          r.tip ? el('aside', { class: 'tip', 'aria-label': 'Tip(s)' }, el('p', {}, el('strong', {}, 'Tip(s): '), r.tip)) : '')),
+      el('p', { class: 'added-note' }, 'Added on this device' + (r.addedAt ? ' on ' + new Date(r.addedAt).toLocaleString('en-US',
+        { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '') + '. ', remove));
     document.getElementById(r.cat).append(art);
     return art;
   }
@@ -871,7 +883,6 @@
     const errs = [];
     if (!f.name.value.trim()) errs.push([f.name, 'Enter the recipe name.']);
     if (!f.cat.value) errs.push([f.cat, 'Choose a category.']);
-    if (!f.cook.value.trim()) errs.push([f.cook, 'Enter who made it.']);
     if (!lines(f.ings.value).length) errs.push([f.ings, 'Add at least one ingredient.']);
     if (!lines(f.steps.value).length) errs.push([f.steps, 'Add at least one step.']);
     showErrors(errs);
@@ -883,7 +894,8 @@
       from: f.from.value.trim(), serves: f.serves.value.trim(), prep: f.prep.value.trim(), time: f.time.value.trim(),
       diet: checked('diet'), method: checked('method'), freeze: f.freeze.checked,
       allergens: f.allergens.value.split(',').map(x => x.trim()).filter(Boolean),
-      ings: lines(f.ings.value), steps: lines(f.steps.value), tip: f.tip.value.trim(), date: f.date.value
+      ings: lines(f.ings.value), steps: lines(f.steps.value), tip: f.tip.value.trim(), date: f.date.value,
+      addedAt: new Date().toISOString()
     };
     save([...load(), r]);
     const art = buildRecipe(r);
@@ -949,7 +961,135 @@
     });
     const note = article.querySelector('.added-note');
     note ? note.before(row) : article.append(row);
+    addResultsBox(article, row);
   };
+
+  // Results/Thoughts: saved, timestamped entries per recipe, kept only in this browser on this device.
+  const RKEY = 'foodCoopResults';
+  const stamp = iso => new Date(iso).toLocaleString('en-US',
+    { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const writeResults = all => { try { localStorage.setItem(RKEY, JSON.stringify(all)); return true; } catch (e) { return false; } };
+  function readResults() {
+    let all, moved = false;
+    try { all = JSON.parse(localStorage.getItem(RKEY)) || {}; } catch (e) { all = {}; }
+    Object.keys(all).forEach((k, i) => {        // notes kept by the earlier one-box version
+      if (typeof all[k] === 'string') { all[k] = [{ id: 'n' + Date.now() + i, text: all[k], at: new Date().toISOString() }]; moved = true; }
+    });
+    if (moved) writeResults(all);
+    return all;
+  }
+  const mk = (tag, cls, text) => {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text) x.textContent = text;
+    if (tag === 'button') x.type = 'button';
+    return x;
+  };
+
+  function addResultsBox(article, after) {
+    if (!article.id || article.querySelector('.results')) return;
+    const rid = article.id, id = 'res-' + rid;
+    const name = article.querySelector('h3').textContent;
+    const box = mk('div', 'results');
+    const label = mk('label', '', 'Results/Thoughts');
+    label.htmlFor = id;
+    const ta = mk('textarea');
+    ta.id = id;
+    ta.rows = 3;
+    ta.setAttribute('aria-describedby', id + '-hint');
+    const hint = mk('p', 'hint');
+    hint.id = id + '-hint';
+    const share = mk('a', '', 'share');
+    share.href = '#';
+    share.setAttribute('aria-expanded', 'false');
+    share.setAttribute('aria-controls', id + '-note');
+    hint.append('Saved only on this device, but you can ', share, '.');
+    const note = mk('p', 'share-note', 'You can change or delete anything you save here, at any time, with the Edit and Delete buttons under each entry.');
+    note.id = id + '-note';
+    note.hidden = true;
+    const actions = mk('div', 'res-actions');
+    const saveBtn = mk('button', 'res-btn', 'Save');
+    const cancelBtn = mk('button', 'res-btn', 'Cancel');
+    cancelBtn.hidden = true;
+    actions.append(saveBtn, cancelBtn);
+    const status = mk('p', 'saved');
+    status.setAttribute('role', 'status');
+    const list = mk('ul', 'entries');
+    list.setAttribute('aria-label', 'Your saved Results/Thoughts for ' + name);
+    let editing = null;                          // id of the entry being edited, if any
+
+    const entries = () => readResults()[rid] || [];
+    const store = arr => { const all = readResults(); if (arr.length) all[rid] = arr; else delete all[rid]; return writeResults(all); };
+    const stopEditing = () => { editing = null; ta.value = ''; saveBtn.textContent = 'Save'; cancelBtn.hidden = true; };
+
+    function draw() {
+      list.innerHTML = '';
+      entries().slice().reverse().forEach(n => {  // newest first
+        const when = stamp(n.at);
+        const li = mk('li', 'entry');
+        const tools = mk('p', 'entry-tools');
+        const edit = mk('button', 'res-btn', 'Edit');
+        edit.setAttribute('aria-label', 'Edit your entry from ' + when);
+        const del = mk('button', 'res-btn', 'Delete');
+        del.setAttribute('aria-label', 'Delete your entry from ' + when);
+        tools.append(edit, del);
+        li.append(mk('p', 'entry-text', n.text),
+                  mk('p', 'entry-meta', when + (n.edited ? ' · edited ' + stamp(n.edited) : '')),
+                  tools);
+        edit.addEventListener('click', () => {
+          editing = n.id;
+          ta.value = n.text;
+          saveBtn.textContent = 'Save changes';
+          cancelBtn.hidden = false;
+          status.textContent = 'Editing your entry from ' + when + '.';
+          ta.focus();
+        });
+        del.addEventListener('click', () => {    // ask on the spot rather than in a pop-up
+          const ask = mk('span', 'confirm', 'Delete this entry? ');
+          const yes = mk('button', 'res-btn', 'Yes, delete');
+          const no = mk('button', 'res-btn', 'Keep it');
+          ask.append(yes, no);
+          tools.hidden = true;
+          li.append(ask);
+          yes.focus();
+          no.addEventListener('click', () => { ask.remove(); tools.hidden = false; del.focus(); });
+          yes.addEventListener('click', () => {
+            const ok = store(entries().filter(x => x.id !== n.id));
+            if (editing === n.id) stopEditing();
+            draw();
+            status.textContent = ok ? 'Entry deleted.' : 'Could not delete on this device.';
+            ta.focus();
+          });
+        });
+        list.append(li);
+      });
+      list.hidden = !list.children.length;
+    }
+
+    saveBtn.addEventListener('click', () => {
+      const text = ta.value.trim();
+      if (!text) { status.textContent = 'Write your results first, then save.'; ta.focus(); return; }
+      const arr = entries(), now = new Date().toISOString(), was = editing;
+      if (was) arr.forEach(x => { if (x.id === was) { x.text = text; x.edited = now; } });
+      else arr.push({ id: 'n' + Date.now(), text: text, at: now });
+      const ok = store(arr);
+      stopEditing();
+      draw();
+      status.textContent = !ok ? 'Could not save on this device.' : was ? 'Changes saved on this device.' : 'Saved on this device.';
+    });
+    cancelBtn.addEventListener('click', () => { stopEditing(); status.textContent = 'Edit cancelled.'; ta.focus(); });
+    ta.addEventListener('input', () => { if (!editing) status.textContent = ''; });
+
+    share.addEventListener('click', e => {        // shows a short note; nothing is sent anywhere
+      e.preventDefault();
+      note.hidden = !note.hidden;
+      share.setAttribute('aria-expanded', note.hidden ? 'false' : 'true');
+    });
+
+    box.append(label, ta, hint, note, actions, status, list);
+    draw();
+    after.after(box);
+  }
   document.querySelectorAll('article.recipe').forEach(window.addPrintRow);
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
