@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Food Coop Recipes</title>
-<meta name="claude:search" content="A draft community recipe book laid out like a shared document. Readers jump to categories such as soups or desserts, filter by vegan, vegetarian, gluten-free, cooking method or freezing, search by ingredient or cook, add their own recipe with a form, and print a single recipe as a card or page.">
+<meta name="claude:search" content="A draft community recipe collection laid out like a shared document. Readers jump to categories such as soups or desserts, filter by vegan, vegetarian, gluten-free, cooking method or freezing, search by ingredient or cook, add their own recipe with a form, and print a single recipe as a card or page.">
 <style>
   :root {
     --chrome-bg: #f9fbfd;
@@ -155,6 +155,8 @@
   .submit:hover { background: #eef5ef; }
   .to-top { color: var(--accent); }
   .added-note { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+  .edit { font: inherit; font-size: .85rem; background: none; border: 1px solid #747775; color: var(--ink); border-radius: 4px; padding: .1rem .5rem; margin-left: .5rem; cursor: pointer; }
+  .save-local, .cancel-edit { font: inherit; background: #fff; color: var(--ink); border: 1px solid #747775; border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; }
   .remove { font: inherit; font-size: .85rem; background: none; border: 1px solid #8c1d18; color: #8c1d18; border-radius: 4px; padding: .1rem .5rem; margin-left: .5rem; cursor: pointer; }
   [hidden] { display: none !important; }
   nav.toc a { color: var(--accent); }
@@ -408,13 +410,13 @@
 
   <section class="category" id="soups" aria-labelledby="soups-h">
   <h2 id="soups-h">Soups</h2>
-  <article class="recipe" id="chili" data-cook="Sam K." data-level="easy" data-method="stovetop" data-freeze="yes" data-diet="vegan vegetarian gluten-free" aria-labelledby="chili-h">
+  <article class="recipe" id="chili" data-cook="Jane K." data-level="easy" data-method="stovetop" data-freeze="yes" data-diet="vegan vegetarian gluten-free" aria-labelledby="chili-h">
     <h3 class="rname" id="chili-h">Black Bean &amp; Sweet Potato Chili</h3>
     <dl class="facts">
       <div><dt>Serves</dt><dd>6</dd></div>
       <div><dt>Prep</dt><dd>20 minutes</dd></div>
       <div><dt>Cook</dt><dd>45 minutes</dd></div>
-      <div><dt>Made by</dt><dd>Sam K.</dd></div>
+      <div><dt>Made by</dt><dd>Jane K.</dd></div>
       <div><dt>Difficulty</dt><dd>Easy</dd></div>
       <div><dt>Method</dt><dd>Stovetop</dd></div>
       <div><dt>Freezes</dt><dd>Yes</dd></div>
@@ -450,6 +452,50 @@
           <li>Stir in the beans and cook 10 minutes more. Season with salt and a squeeze of lime. Top with cilantro.</li>
         </ol>
         <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> Using dry beans? Soak them overnight, then simmer for about an hour before step 1.</p></aside>
+      </section>
+    </div>
+  </article>
+  <article class="recipe" id="lentil" data-cook="Dev P." data-level="easy" data-method="stovetop" data-freeze="yes" data-diet="vegan vegetarian gluten-free" aria-labelledby="lentil-h">
+    <h3 class="rname" id="lentil-h">Red Lentil Soup</h3>
+    <dl class="facts">
+      <div><dt>Serves</dt><dd>6</dd></div>
+      <div><dt>Prep</dt><dd>15 minutes</dd></div>
+      <div><dt>Cook</dt><dd>35 minutes</dd></div>
+      <div><dt>Made by</dt><dd>Dev P.</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy</dd></div>
+      <div><dt>Method</dt><dd>Stovetop</dd></div>
+      <div><dt>Freezes</dt><dd>Yes</dd></div>
+    </dl>
+    <ul class="tags" aria-label="Dietary and allergen labels">
+      <li class="vg">Vegan</li>
+      <li>Gluten-free</li>
+    </ul>
+    <div class="cols">
+      <section aria-labelledby="lentil-ing">
+        <h4 id="lentil-ing">Ingredients</h4>
+        <ul>
+          <li>2 tablespoons olive oil</li>
+          <li>1 onion, chopped</li>
+          <li>2 carrots, chopped</li>
+          <li>2 celery stalks, chopped</li>
+          <li>3 cloves garlic, minced</li>
+          <li>1 teaspoon ground cumin</li>
+          <li>1&frac12; cups red lentils, rinsed</li>
+          <li>One 14-ounce can diced tomatoes</li>
+          <li>6 cups vegetable broth</li>
+          <li>Juice of 1 lemon</li>
+          <li>Salt and pepper</li>
+        </ul>
+      </section>
+      <section aria-labelledby="lentil-steps">
+        <h4 id="lentil-steps">Steps</h4>
+        <ol>
+          <li>Warm the oil in a large pot over medium heat. Add the onion, carrots and celery and cook for 8 minutes, until soft.</li>
+          <li>Stir in the garlic and cumin and cook for 1 minute.</li>
+          <li>Add the lentils, tomatoes and broth. Bring to a boil, then lower the heat and simmer for 20 to 25 minutes, until the lentils fall apart.</li>
+          <li>Stir in the lemon juice and season with salt and pepper.</li>
+        </ol>
+        <aside class="tip" aria-label="Tip(s)"><p><strong>Tip(s):</strong> For a smoother soup, blend half of it and stir it back in.</p></aside>
       </section>
     </div>
   </article>
@@ -602,13 +648,13 @@
 
   <section class="category" id="bread" aria-labelledby="bread-h">
   <h2 id="bread-h">Bread</h2>
-  <article class="recipe" id="loaf" data-cook="Sam K." data-level="easy" data-method="baked" data-freeze="yes" data-diet="vegan vegetarian" aria-labelledby="loaf-h">
+  <article class="recipe" id="loaf" data-cook="Jane K." data-level="easy" data-method="baked" data-freeze="yes" data-diet="vegan vegetarian" aria-labelledby="loaf-h">
     <h3 class="rname" id="loaf-h">No-Knead Whole Wheat Loaf</h3>
     <dl class="facts">
       <div><dt>Serves</dt><dd>1 loaf (12 slices)</dd></div>
       <div><dt>Prep</dt><dd>10 minutes, plus 12 hours rising</dd></div>
       <div><dt>Cook</dt><dd>45 minutes</dd></div>
-      <div><dt>Made by</dt><dd>Sam K.</dd></div>
+      <div><dt>Made by</dt><dd>Jane K.</dd></div>
       <div><dt>Difficulty</dt><dd>Easy</dd></div>
       <div><dt>Method</dt><dd>Baked</dd></div>
       <div><dt>Freezes</dt><dd>Yes</dd></div>
@@ -646,7 +692,7 @@
 
   <section class="add-recipe" id="add" aria-labelledby="add-h">
     <h2 id="add-h" tabindex="-1">Add a recipe</h2>
-    <p>Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+    <p>Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required. Not finished? Use <strong>Save locally</strong> and come back to it later with its <strong>Edit</strong> button.</p>
     <form id="recipe-form" novalidate>
       <div class="err-summary" id="err-summary" tabindex="-1" hidden>
         <h3>Please fix these before adding the recipe:</h3>
@@ -703,8 +749,8 @@
         <p class="hint" id="r-allergens-hint">Separate with commas. For example: wheat, dairy, tree nuts.</p>
       </div>
       <div class="row">
-        <label for="r-ings">Ingredients <span aria-hidden="true">*</span></label>
-        <textarea id="r-ings" name="ings" rows="6" required aria-describedby="r-ings-hint"></textarea>
+        <label for="r-ings">Ingredients</label>
+        <textarea id="r-ings" name="ings" rows="6" aria-describedby="r-ings-hint"></textarea>
         <p class="hint" id="r-ings-hint">One ingredient per line, with how much after it. For example: Red lentils, 1 cup</p>
       </div>
       <div class="row serves">
@@ -712,8 +758,8 @@
         <input id="r-serves" name="serves" inputmode="numeric" size="4">
       </div>
       <div class="row">
-        <label for="r-steps">Steps <span aria-hidden="true">*</span></label>
-        <textarea id="r-steps" name="steps" rows="6" required aria-describedby="r-steps-hint"></textarea>
+        <label for="r-steps">Steps</label>
+        <textarea id="r-steps" name="steps" rows="6" aria-describedby="r-steps-hint"></textarea>
         <p class="hint" id="r-steps-hint">One step per line. They will be numbered for you.</p>
       </div>
       <div class="row">
@@ -732,14 +778,16 @@
         </div>
       </div>
       <div class="form-end">
-        <button type="submit" class="submit">Add to our recipe collection</button>
+        <button type="button" class="save-local">Save locally</button>
+        <button type="submit" class="submit">Add to our collection</button>
+        <button type="button" class="cancel-edit" hidden>Cancel editing</button>
         <a class="to-top" href="#top">Back to the top of the page</a>
       </div>
     </form>
   </section>
 
   <footer class="page-foot">
-    <p><strong>This is a sample recipe book for presentation.</strong> The recipes have not been kitchen-tested.</p>
+    <p><strong>Recipes are samples for presentation only.</strong></p>
   </footer>
 </main>
 
@@ -808,6 +856,8 @@
     return e;
   }
   const lines = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+  const when = iso => new Date(iso).toLocaleString('en-US',
+    { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
   function niceDate(v) {
     if (!v) return '';
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);   // what a date picker gives
@@ -828,10 +878,13 @@
     const tags = el('ul', { class: 'tags', 'aria-label': 'Dietary and allergen labels' });
     r.diet.filter(d => DIET[d]).forEach(d => tags.append(el('li', { class: d === 'gluten-free' ? '' : 'vg' }, DIET[d])));
     r.allergens.forEach(a => tags.append(el('li', { class: 'al' }, 'Contains ' + a)));
-    const remove = el('button', { type: 'button', class: 'remove' }, 'Remove');
+    const edit = el('button', { type: 'button', class: 'edit', 'aria-label': 'Edit ' + r.name }, 'Edit');
+    edit.addEventListener('click', () => startEdit(r));
+    const remove = el('button', { type: 'button', class: 'remove', 'aria-label': 'Remove ' + r.name }, 'Remove');
     remove.addEventListener('click', () => {
       if (!confirm('Remove "' + r.name + '" from this device?')) return;
       save(load().filter(x => x.id !== id));
+      if (editingId === id) stopEdit();
       art.remove();
       applyFilters();
       status.textContent = '"' + r.name + '" was removed.';
@@ -844,15 +897,17 @@
       r.from ? el('p', { class: 'from' }, 'From ' + r.from) : '',
       facts, tags,
       el('div', { class: 'cols' },
-        el('section', { 'aria-labelledby': id + '-ing' },
+        r.ings.length ? el('section', { 'aria-labelledby': id + '-ing' },
           el('h4', { id: id + '-ing' }, 'Ingredients'),
-          el('ul', {}, r.ings.map(i => el('li', {}, i)))),
-        el('section', { 'aria-labelledby': id + '-steps' },
-          el('h4', { id: id + '-steps' }, 'Steps'),
-          el('ol', {}, r.steps.map(x => el('li', {}, x))),
-          r.tip ? el('aside', { class: 'tip', 'aria-label': 'Tip(s)' }, el('p', {}, el('strong', {}, 'Tip(s): '), r.tip)) : '')),
-      el('p', { class: 'added-note' }, 'Added on this device' + (r.addedAt ? ' on ' + new Date(r.addedAt).toLocaleString('en-US',
-        { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '') + '. ', remove));
+          el('ul', {}, r.ings.map(i => el('li', {}, i)))) : '',
+        (r.steps.length || r.tip) ? el('section', r.steps.length ? { 'aria-labelledby': id + '-steps' } : {},
+          r.steps.length ? el('h4', { id: id + '-steps' }, 'Steps') : '',
+          r.steps.length ? el('ol', {}, r.steps.map(x => el('li', {}, x))) : '',
+          r.tip ? el('aside', { class: 'tip', 'aria-label': 'Tip(s)' }, el('p', {}, el('strong', {}, 'Tip(s): '), r.tip)) : '') : ''),
+      el('p', { class: 'added-note' },
+        r.draft ? 'Draft, saved only on this device on ' + when(r.editedAt || r.addedAt) + '. '
+                : 'Added on this device' + (r.addedAt ? ' on ' + when(r.addedAt) : '') +
+                  (r.editedAt ? ', changed ' + when(r.editedAt) : '') + '. ', edit, remove));
     document.getElementById(r.cat).append(art);
     return art;
   }
@@ -877,35 +932,86 @@
     if (errs.length) summary.focus();
   }
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+  // Editing a recipe added on this device: load it into the form, save over it.
+  let editingId = null;
+  const addH = document.getElementById('add-h');
+  const submitBtn = form.querySelector('.submit');
+  const cancelBtn = form.querySelector('.cancel-edit');
+  function startEdit(r) {
+    showErrors([]);
+    form.reset();
+    const f = form.elements;
+    f.name.value = r.name; f.cat.value = r.cat; f.from.value = r.from || '';
+    f.prep.value = r.prep || ''; f.time.value = r.time || ''; f.serves.value = r.serves || '';
+    form.querySelectorAll('input[name=diet]').forEach(b => { b.checked = r.diet.indexOf(b.value) > -1; });
+    form.querySelectorAll('input[name=method]').forEach(b => { b.checked = r.method.indexOf(b.value) > -1; });
+    f.freeze.checked = !!r.freeze;
+    f.allergens.value = r.allergens.join(', ');
+    f.ings.value = r.ings.join('\n'); f.steps.value = r.steps.join('\n');
+    f.tip.value = r.tip || ''; f.cook.value = r.cook || ''; f.date.value = r.date || '';
+    editingId = r.id;
+    addH.textContent = 'Edit "' + r.name + '"';
+    submitBtn.textContent = r.draft ? 'Add to our collection' : 'Save changes';
+    cancelBtn.hidden = false;
+    addH.scrollIntoView();
+    addH.focus();
+  }
+  function stopEdit() {
+    editingId = null;
+    form.reset();
+    addH.textContent = 'Add a recipe';
+    submitBtn.textContent = 'Add to our collection';
+    cancelBtn.hidden = true;
+  }
+  cancelBtn.addEventListener('click', () => {
+    const id = editingId;
+    stopEdit();
+    showErrors([]);
+    const h = id && document.getElementById(id + '-h');
+    if (h) { h.scrollIntoView(); h.focus(); }
+  });
+
+  form.addEventListener('submit', e => { e.preventDefault(); saveRecipe(false); });
+  form.querySelector('.save-local').addEventListener('click', () => saveRecipe(true));
+
+  function saveRecipe(asDraft) {
     const f = form.elements;
     const errs = [];
     if (!f.name.value.trim()) errs.push([f.name, 'Enter the recipe name.']);
     if (!f.cat.value) errs.push([f.cat, 'Choose a category.']);
-    if (!lines(f.ings.value).length) errs.push([f.ings, 'Add at least one ingredient.']);
-    if (!lines(f.steps.value).length) errs.push([f.steps, 'Add at least one step.']);
+    if (!asDraft && !lines(f.ings.value).length) errs.push([f.ings, 'Add at least one ingredient, or use Save locally to finish it later.']);
+    if (!asDraft && !lines(f.steps.value).length) errs.push([f.steps, 'Add at least one step, or use Save locally to finish it later.']);
     showErrors(errs);
     if (errs.length) return;
     const checked = n => [...form.querySelectorAll('input[name=' + n + ']:checked')].map(b => b.value);
+    const old = editingId ? load().filter(x => x.id === editingId)[0] : null;
     const r = {
-      id: 'user-' + Date.now(),
+      id: old ? old.id : 'user-' + Date.now(),
       name: f.name.value.trim(), cat: f.cat.value, cook: f.cook.value.trim(),
       from: f.from.value.trim(), serves: f.serves.value.trim(), prep: f.prep.value.trim(), time: f.time.value.trim(),
       diet: checked('diet'), method: checked('method'), freeze: f.freeze.checked,
       allergens: f.allergens.value.split(',').map(x => x.trim()).filter(Boolean),
       ings: lines(f.ings.value), steps: lines(f.steps.value), tip: f.tip.value.trim(), date: f.date.value,
-      addedAt: new Date().toISOString()
+      addedAt: old && !(old.draft && !asDraft) ? old.addedAt : new Date().toISOString(),
+      draft: asDraft
     };
-    save([...load(), r]);
+    if (old && !(old.draft && !asDraft)) r.editedAt = new Date().toISOString();
+    save(old ? load().map(x => x.id === r.id ? r : x) : [...load(), r]);
+    const before = old && document.getElementById(r.id);
+    if (before) before.id = r.id + '-old';             // free the id for the updated card
     const art = buildRecipe(r);
-    if (window.addPrintRow) window.addPrintRow(art);
-    form.reset();
-    document.querySelector('.show-all').click();      // clear filters so the new recipe shows
-    status.textContent = '"' + r.name + '" was added to ' + document.getElementById(r.cat + '-h').textContent + '.';
+    if (before) { if (before.parentNode === art.parentNode) before.replaceWith(art); else before.remove(); }
+    if (window.addPrintRow) window.addPrintRow(art);   // also brings back its Results/Thoughts
+    stopEdit();
+    document.querySelector('.show-all').click();      // clear filters so the recipe shows
+    const where = document.getElementById(r.cat + '-h').textContent;
+    status.textContent = asDraft
+      ? '"' + r.name + '" was saved on this device. Use its Edit button to come back to it.'
+      : old && !old.draft ? '"' + r.name + '" was updated.'
+      : '"' + r.name + '" was added to ' + where + '. In this sample, it is kept on this device.';
     art.scrollIntoView();
     art.querySelector('h3').focus();
-  });
+  }
 
   // Date defaults to today (and returns to today when the form resets).
   const d = new Date();
@@ -1068,7 +1174,7 @@
 
     saveBtn.addEventListener('click', () => {
       const text = ta.value.trim();
-      if (!text) { status.textContent = 'Write your results first, then save.'; ta.focus(); return; }
+      if (!text) { status.textContent = ''; ta.focus(); return; }
       const arr = entries(), now = new Date().toISOString(), was = editing;
       if (was) arr.forEach(x => { if (x.id === was) { x.text = text; x.edited = now; } });
       else arr.push({ id: 'n' + Date.now(), text: text, at: now });
