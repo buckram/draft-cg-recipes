@@ -792,7 +792,8 @@
 </main>
 
 <script>
-  // Dietary filter: a recipe shows only if it matches every checked box.
+  // Checkboxes: a recipe shows if it matches ANY checked box, in either row. Each box adds recipes (intentional).
+  // With nothing checked, every recipe shows. Search words then narrow whatever the boxes show.
   const boxes = document.querySelectorAll('.filters input');
   const allRecipes = () => document.querySelectorAll('article.recipe');
   const status = document.querySelector('.filter-status');
@@ -808,10 +809,12 @@
       const diet = r.dataset.diet.split(' ');
       const text = Array.prototype.filter.call(r.children, c => !c.matches('.recipe-print, .results, .added-note'))
         .map(c => c.textContent).join(' ').toLowerCase();
-      const ok = wanted.every(w => diet.includes(w))
-        && words.every(w => text.includes(w))
-        && methods.every(m => r.dataset.method.split(' ').includes(m))
-        && (!fFreeze.checked || r.dataset.freeze === 'yes');
+      const anyChecked = wanted.length || methods.length || fFreeze.checked;
+      const ok = (!anyChecked
+          || wanted.some(w => diet.includes(w))
+          || methods.some(m => r.dataset.method.split(' ').includes(m))
+          || (fFreeze.checked && r.dataset.freeze === 'yes'))
+        && words.every(w => text.includes(w));
       r.hidden = !ok;
       if (ok) shown++;
     });
