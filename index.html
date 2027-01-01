@@ -782,7 +782,7 @@
         <button type="button" class="save-local">Save locally</button>
         <button type="submit" class="submit">Add to our collection</button>
         <button type="button" class="cancel-edit" hidden>Cancel editing</button>
-        <a class="to-top" href="#top">Back to the top of the page</a>
+        <a class="to-top" href="#top">Back to top</a>
       </div>
     </form>
   </section>
@@ -1118,7 +1118,7 @@
     const saveBtn = mk('button', 'res-btn', 'Save');
     const cancelBtn = mk('button', 'res-btn', 'Cancel');
     cancelBtn.hidden = true;
-    const toTop = mk('a', 'to-top res-top', 'Back to the top of the page');
+    const toTop = mk('a', 'to-top res-top', 'Back to top');
     toTop.href = '#top';
     actions.append(saveBtn, cancelBtn, toTop);
     const status = mk('p', 'saved');
